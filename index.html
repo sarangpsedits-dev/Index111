@@ -1,0 +1,275 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AnimeWorld</title>
+
+<style>
+/* YOUR ORIGINAL UI (UNCHANGED) */
+.dark-theme {
+    --bg: #0a0b0d;
+    --card: #161b22;
+    --text: #ffffff;
+    --accent: #e91e63;
+    --btn-hover: #ff4081;
+}
+.light-theme {
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --text: #161b22;
+    --accent: #2196f3;
+    --btn-hover: #4dabf5;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: var(--card);
+}
+.logo { font-size: 24px; font-weight: 900; }
+.logo span { color: var(--accent); }
+
+.theme-btn, .login-btn {
+    padding: 8px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+.login-btn {
+    background: var(--accent);
+    color: white;
+}
+.login-btn:hover {
+    background: var(--btn-hover);
+    box-shadow: 0 0 15px var(--accent);
+}
+
+/* LAYOUT */
+.watch-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 30px 5%;
+}
+.player-section { flex: 3; min-width: 300px; }
+
+.video-holder {
+    position: relative;
+    padding-bottom: 56.25%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+}
+.video-holder iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.info-box {
+    margin-top: 20px;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+}
+.anime-title { color: var(--accent); }
+
+/* EPISODES */
+.episode-section {
+    flex: 1;
+    min-width: 250px;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+}
+.ep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+}
+.ep-btn {
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.ep-btn:hover,
+.ep-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+/* LOGIN MODAL */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.85);
+    justify-content:center;
+    align-items:center;
+}
+.modal-card {
+    background: var(--card);
+    padding: 40px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 0 25px var(--accent);
+}
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--accent);
+}
+.input-field { margin: 20px 0; }
+.input-field input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background: #0d1117;
+    color: white;
+}
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body class="dark-theme">
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">Anime<span>World</span></div>
+    <div>
+        <button class="theme-btn" onclick="toggleTheme()">🌓 Theme</button>
+        <button class="login-btn" onclick="openLogin()">Login</button>
+    </div>
+</header>
+
+<!-- WATCH SECTION -->
+<div class="watch-container">
+
+    <div class="player-section">
+        <div class="video-holder">
+            <iframe id="player"
+            src="https://drive.google.com/file/d/FILE_ID_1/preview"
+            allow="autoplay"></iframe>
+        </div>
+
+        <div class="info-box">
+            <h1 class="anime-title">Demon Slayer</h1>
+            <p>Tanjiro and his friends fight demons.</p>
+        </div>
+    </div>
+
+    <div class="episode-section">
+        <h3>Episodes</h3>
+        <div class="ep-grid">
+
+            <button class="ep-btn active"
+            onclick="playEpisode('https://drive.google.com/file/d/1sWR_TnChG495FOrzs8n-iRwAfLoi7BXH/view?usp=drivesdk', this)">
+            Ep 1
+            </button>
+
+            <button class="ep-btn"
+            onclick="playEpisode('https://drive.google.com/file/d/FILE_ID_2/preview', this)">
+            Ep 2
+            </button>
+
+            <button class="ep-btn"
+            onclick="playEpisode('https://drive.google.com/file/d/FILE_ID_3/preview', this)">
+            Ep 3
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- LOGIN -->
+<div id="loginModal" class="modal-overlay">
+    <div class="modal-card">
+        <span class="close-btn" onclick="closeLogin()">×</span>
+
+        <h2>Member Login</h2>
+
+        <div class="input-field">
+            <input type="text" placeholder="Username or Email">
+        </div>
+
+        <div class="input-field">
+            <input type="password" placeholder="Password">
+        </div>
+
+        <button class="submit-btn" onclick="login()">SIGN IN</button>
+    </div>
+</div>
+
+<script>
+// EPISODE
+function playEpisode(link, btn) {
+    document.getElementById("player").src = link;
+
+    document.querySelectorAll('.ep-btn').forEach(b=>{
+        b.classList.remove('active');
+    });
+
+    btn.classList.add('active');
+}
+
+// THEME
+function toggleTheme() {
+    document.body.classList.toggle("light-theme");
+    document.body.classList.toggle("dark-theme");
+}
+
+// LOGIN
+function openLogin() {
+    document.getElementById("loginModal").style.display = "flex";
+}
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+function login() {
+    alert("Login Successful ✅");
+    closeLogin();
+}
+
+// OUTSIDE CLICK CLOSE
+window.onclick = function(e) {
+    let modal = document.getElementById("loginModal");
+    if (e.target == modal) closeLogin();
+}
+</script>
+
+</body>
+</html
